@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Social Coins AITU</title>
+<meta name="theme-color" content="#0B0C18">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<script>(function(){var t;try{t=localStorage.getItem('sc-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Modular-style shell: sidebar + main on desktop, top bar + bottom tab bar on phones. Two themes via [data-theme]. */
+[hidden] { display: none !important; }
+:root {
+  --primary: #217EFD; --violet: #895BF1; --orange: #F4783B; --green: #2DCA8C; --red: #F0464B; --gold: #FFC83D;
+  --font: 'Manrope', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --bg: #EEF2F7; --surface: #FFFFFF; --surface-2: #F3F6FA; --line: #E2E8F0;
+  --text: #1B2432; --muted: #64748B; --dim: #94A3B8;
+  --slate: #333D4E; --on-slate: #FFFFFF;
+  --green-fg: #0E9F6B; --red-fg: #D92D36; --primary-fg: #1668DB;
+  --shadow: 0 12px 32px rgba(30, 50, 90, 0.08); --shadow-sm: 0 4px 14px rgba(30, 50, 90, 0.06);
+  --logo-filter: brightness(0); --logo-op: .8;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0B0C18; --surface: #1B222D; --surface-2: #252E3B; --line: #2E3848;
+  --text: #F2F5F9; --muted: #9AA8BA; --dim: #6F7E92;
+  --slate: #3D4859; --on-slate: #FFFFFF;
+  --green-fg: #4DD9A6; --red-fg: #FF7078; --primary-fg: #5BA2FF;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.35); --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --logo-filter: none; --logo-op: 1;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, a, input, select { touch-action: manipulation; }
+body { margin: 0; font-family: var(--font); font-size: 15px; line-height: 1.45; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; transition: background-color .25s, color .25s; }
+h1, h2, h3, p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.logo { height: 46px; width: auto; display: block; filter: var(--logo-filter); opacity: var(--logo-op); }
+.card { background: var(--surface); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-sm); min-width: 0; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.card h2 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.hint { font-size: 12.5px; color: var(--dim); font-weight: 500; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.link { border: 0; background: none; padding: 0; color: var(--primary-fg); font-size: 13px; font-weight: 700; }
+.link:hover { text-decoration: underline; }
+.link.quiet { color: var(--dim); font-weight: 600; }
+.link.danger { color: var(--red-fg); }
+
+/* theme switch (sun / moon pill) */
+.theme { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.theme button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--dim); display: grid; place-items: center; }
+.theme button svg { width: 18px; height: 18px; }
+.theme button[aria-pressed="true"] { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(33, 126, 253, .35); }
+
+/* buttons & fields */
+.btn { border: 0; border-radius: 14px; padding: 14px 18px; font-weight: 700; background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(33, 126, 253, .28); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn:hover { filter: brightness(1.06); }
+.btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.btn-soft { border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--text); }
+.btn-soft:hover { border-color: var(--primary); color: var(--primary-fg); }
+form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+input[type="text"], input[type="number"], input[type="email"], input[type="password"], select {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; color: var(--text); font-weight: 600;
+}
+input::placeholder { color: var(--dim); font-weight: 500; }
+input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(33, 126, 253, .18); }
+.field .err { font-size: 12.5px; color: var(--red-fg); font-weight: 600; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.chip:hover { border-color: var(--primary); color: var(--primary-fg); }
+.coins-row { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 12px; align-items: center; }
+.equiv { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+/* avatars & colour tiles */
+.avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff; flex: none; background: var(--primary); }
+.tile { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; background: rgba(33, 126, 253, .14); color: var(--primary); }
+.c1.avatar { background: var(--violet); } .c2.avatar { background: var(--orange); } .c3.avatar { background: var(--green); }
+.c1.tile { background: rgba(137, 91, 241, .16); color: var(--violet); }
+.c2.tile { background: rgba(244, 120, 59, .16); color: var(--orange); }
+.c3.tile { background: rgba(45, 202, 140, .16); color: var(--green); }
+
+/* pixel coin: 6-frame strip inside a clipping box, moved with transform in 6 steps */
+.coin { display: block; width: 120px; height: 120px; flex: none; overflow: hidden; position: relative; z-index: 1; }
+.coin::before { content: ''; position: absolute; left: 0; top: 0; width: 600%; height: 100%; background: url(coin-sprite.png?v=5) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; animation: coin-spin .9s steps(6) infinite; will-change: transform; }
+@keyframes coin-spin { to { transform: translate3d(-100%, 0, 0); } }
+
+/* login */
+.login-wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 20px 16px 40px; gap: 26px; }
+.login-top { width: 100%; max-width: 960px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.login { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; margin-top: 2vh; }
+.login-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.login-hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin-top: 10px; }
+.login-hero h1 b { color: var(--primary); font-weight: 800; }
+.login-hero p { color: var(--muted); font-weight: 500; max-width: 34ch; }
+.seg { display: flex; padding: 4px; gap: 4px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.seg button { flex: 1; border: 0; background: transparent; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.seg button[aria-selected="true"] { background: var(--slate); color: var(--on-slate); box-shadow: var(--shadow-sm); }
+.login-err { background: rgba(240, 70, 75, .12); color: var(--red-fg); border-radius: 12px; padding: 11px 13px; font-size: 13.5px; font-weight: 600; }
+.demo { display: flex; flex-direction: column; gap: 10px; }
+.demo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--surface-2); border-radius: 14px; padding: 11px 13px; }
+.demo-row div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.demo-row span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.demo-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; user-select: all; }
+
+/* shell */
+.shell { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 24px; max-width: 1240px; margin: 0 auto; padding: 24px; min-height: 100%; align-items: start; }
+.side { background: var(--surface); border-radius: 26px; padding: 22px 18px; box-shadow: var(--shadow); position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px; min-height: calc(100vh - 48px); }
+.side .logo { margin: 2px 6px 4px; align-self: flex-start; }
+.me { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--surface-2); }
+.me-text { min-width: 0; }
+.me-hi { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.me-name { font-weight: 800; overflow-wrap: anywhere; line-height: 1.2; }
+.nav { display: flex; flex-direction: column; gap: 6px; }
+.nav .label { margin: 4px 10px 6px; }
+.nav-item { display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 12px 14px; border-radius: 14px; font-weight: 700; color: var(--muted); text-align: left; width: 100%; }
+.nav-item:hover { background: var(--surface-2); color: var(--text); }
+.nav-item[aria-current="page"] { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(33, 126, 253, .3); }
+.nav-item .count { margin-left: auto; font-size: 12px; font-weight: 800; background: var(--slate); color: var(--on-slate); border-radius: 8px; padding: 2px 8px; }
+.nav-item[aria-current="page"] .count { background: rgba(255, 255, 255, .25); }
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
+.side-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 6px; }
+.side-row > span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.status { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 0 6px; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex: none; }
+.status[data-mode="ok"] i { background: var(--green); box-shadow: 0 0 0 4px rgba(45, 202, 140, .18); }
+.status[data-mode="off"] i { background: var(--orange); }
+.status[data-mode="saving"] i { background: var(--primary); }
+
+.main { display: flex; flex-direction: column; gap: 22px; min-width: 0; padding-top: 6px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.head h1 { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.head p { color: var(--muted); font-weight: 500; margin-top: 2px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; color: var(--muted); box-shadow: var(--shadow-sm); }
+.pill i { width: 22px; height: 8px; border-radius: 4px; background: var(--violet); }
+.view { display: flex; flex-direction: column; gap: 20px; }
+
+/* student overview */
+.ov-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; }
+.balance { border-radius: 26px; padding: 26px; color: #fff; background: linear-gradient(135deg, #217EFD 0%, #4A63F7 55%, #895BF1 100%); box-shadow: 0 18px 40px rgba(60, 90, 240, .32); display: flex; align-items: center; gap: 20px; min-width: 0; position: relative; overflow: hidden; }
+.balance::after { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+
+.balance .label { color: rgba(255, 255, 255, .75); }
+.balance-num { font-size: clamp(44px, 8vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 6px; }
+.balance-num small { font-size: .4em; font-weight: 700; letter-spacing: 0; margin-left: 8px; opacity: .85; }
+.balance-sub { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .85); margin-top: 8px; }
+.ring-card { display: flex; align-items: center; gap: 18px; }
+.ring { position: relative; width: 124px; height: 124px; flex: none; }
+.ring svg { width: 124px; height: 124px; transform: rotate(-90deg); stroke-width: 11; }
+.ring .bg { stroke: var(--surface-2); }
+.ring .fg { stroke: var(--primary); transition: stroke-dashoffset .6s ease, stroke .3s; }
+.ring .fg.done { stroke: var(--green); }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.ring-text { min-width: 0; }
+.ring-text h2 { font-size: 16px; }
+.ring-text p { color: var(--muted); font-weight: 500; font-size: 13.5px; margin-top: 4px; }
+.ring-text strong { display: block; font-size: 20px; font-weight: 800; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.stat { display: flex; align-items: center; gap: 14px; padding: 18px; }
+.stat b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+/* rows */
+.rows { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; gap: 14px; background: var(--surface-2); border-radius: 16px; padding: 12px 14px; }
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-weight: 700; overflow-wrap: anywhere; }
+.row-sub { font-size: 13px; color: var(--muted); font-weight: 500; overflow-wrap: anywhere; }
+.row-meta { font-size: 12px; color: var(--dim); font-weight: 500; margin-top: 2px; }
+.plus { font-weight: 800; font-size: 14px; color: var(--green-fg); background: rgba(45, 202, 140, .15); border-radius: 10px; padding: 6px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.empty { border: 1.5px dashed var(--line); border-radius: 16px; padding: 22px; color: var(--muted); font-weight: 500; text-align: center; }
+
+/* staff */
+.stu { display: flex; align-items: center; gap: 14px; background: var(--surface-2); border-radius: 16px; padding: 12px 14px; border: 1.5px solid transparent; }
+.stu-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.stu-name { font-weight: 700; overflow-wrap: anywhere; }
+.stu-sub { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; max-width: 320px; }
+.fill { display: block; height: 100%; border-radius: 3px; background: var(--primary); }
+.fill.done { background: var(--green); }
+.stu-bal { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stu-bal small { font-weight: 700; color: var(--dim); font-size: 11px; margin-left: 3px; }
+.acc-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.picked { display: flex; flex-direction: column; gap: 16px; }
+.picked-top { display: flex; align-items: center; gap: 14px; }
+.picked-top .avatar { width: 56px; height: 56px; font-size: 17px; }
+.picked-num { font-size: 34px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.picked-num small { font-size: 14px; color: var(--dim); font-weight: 700; margin-left: 6px; }
+.picked .track { height: 10px; border-radius: 5px; max-width: none; }
+
+.foot { color: var(--dim); font-size: 12.5px; font-weight: 500; padding: 4px 2px 0; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: max-content; max-width: min(92vw, 520px); background: var(--slate); color: var(--on-slate); border-radius: 14px; padding: 13px 18px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); z-index: 40; }
+.toast.bad { background: var(--red); }
+
+/* phone: top bar + bottom tab bar */
+.mtop, .tabbar { display: none; }
+@media (max-width: 900px) {
+  .shell { display: block; padding: 0 16px calc(116px + env(safe-area-inset-bottom, 0px)); }
+  .side { display: none; }
+  .mtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 0 10px; position: sticky; top: 0; z-index: 20; background: var(--bg); }
+  .mtop .logo { height: 38px; }
+  .mtop-right { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); display: grid; place-items: center; }
+  .head { align-items: center; }
+  .head h1 { font-size: 23px; }
+  .head p { font-size: 13.5px; }
+  .pill { padding: 6px 12px; font-size: 12px; }
+  input[type="text"], input[type="number"], input[type="email"], input[type="password"], select { font-size: 16px; padding: 14px; }
+  .btn { padding: 16px 18px; font-size: 16px; width: 100%; }
+  .chip { padding: 10px 16px; font-size: 14px; }
+  .row { padding: 12px; gap: 12px; }
+  .row .tile { width: 38px; height: 38px; border-radius: 12px; }
+  .stu { flex-wrap: wrap; padding: 14px; }
+  .stu .btn-soft { width: 100%; padding: 12px; font-size: 14px; background: var(--surface); }
+  .track { max-width: none; }
+  .coins-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .link { padding: 6px 0; }
+  .login-wrap { padding: 14px 16px 32px; gap: 18px; }
+  .login-top .logo { height: 38px; }
+  .ov-grid, .acc-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tiles { gap: 10px; }
+  .stat { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+  .stat b { font-size: 20px; }
+  .balance { padding: 20px; gap: 14px; }
+  .balance .coin { width: 80px; height: 80px; }
+  .card { padding: 18px; }
+  .view, .main { gap: 16px; }
+  .toast { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-radius: 26px 26px 0 0; box-shadow: 0 -10px 30px rgba(20, 30, 60, .12); padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)); justify-content: space-around; align-items: flex-end; }
+  .tab { flex: 1; max-width: 132px; min-height: 58px; justify-content: center; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; color: var(--dim); font-size: 12px; font-weight: 700; transition: transform .2s, background-color .2s; }
+  .tab[aria-current="page"] { background: var(--slate); color: var(--on-slate); transform: translateY(-16px); box-shadow: 0 12px 24px rgba(20, 30, 60, .28); }
+  .tab.accent[aria-current="page"] { background: var(--primary); box-shadow: 0 12px 24px rgba(33, 126, 253, .4); }
+}
+@media (max-width: 420px) {
+  .ring-card { gap: 14px; }
+  .ring, .ring svg { width: 104px; height: 104px; }
+  .stu .btn-soft { padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- login -->
+<div class="login-wrap" id="pane-login" hidden>
+  <div class="login-top">
+    <img class="logo" src="aitu-logo.svg" alt="Astana IT University">
+    <div class="theme-slot"></div>
+  </div>
+  <div class="login">
+    <div class="login-hero">
+      <span class="coin" aria-hidden="true"></span>
+      <h1>Social <b>Coins</b></h1>
+      <p>Помогай университету, получай коины и оплачивай ими общежитие.</p>
+    </div>
+    <div class="card">
+      <form id="l-form" novalidate>
+        <div class="seg" role="tablist" aria-label="Кто вы">
+          <button type="button" role="tab" id="role-student" data-role="student" aria-selected="true">Студент</button>
+          <button type="button" role="tab" id="role-staff" data-role="staff" aria-selected="false">Сотрудник</button>
+        </div>
+        <div class="field">
+          <label for="l-email">Почта</label>
+          <input type="email" id="l-email" autocomplete="username" inputmode="email" placeholder="name@student.aitu.demo">
+        </div>
+        <div class="field">
+          <label for="l-pass">Пароль</label>
+          <input type="password" id="l-pass" autocomplete="current-password" placeholder="Пароль">
+        </div>
+        <div class="login-err" id="l-err" hidden role="alert"></div>
+        <button class="btn" type="submit" id="l-submit">Войти как студент</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-head" style="margin-bottom:12px"><h2 style="font-size:15px">Демо-доступ</h2><span class="hint">учётные записи для показа</span></div>
+      <div id="l-demo" class="demo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- app -->
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <img class="logo" src="aitu-logo.svg" alt="Astana IT University">
+    <div class="me">
+      <div class="avatar" id="me-avatar"></div>
+      <div class="me-text"><div class="me-hi">С возвращением,</div><div class="me-name" id="me-name"></div></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Разделы"></nav>
+    <div class="side-foot">
+      <div class="side-row"><span>Тема</span><div class="theme-slot"></div></div>
+      <div class="status" id="status" data-mode="init" role="status"><i></i><span id="status-text">Подключение…</span></div>
+      <button class="nav-item" type="button" data-logout="1" id="logout"></button>
+    </div>
+  </aside>
+
+  <header class="mtop">
+    <img class="logo" src="aitu-logo.svg" alt="Astana IT University">
+    <div class="mtop-right">
+      <div class="theme-slot"></div>
+      <button class="icon-btn" type="button" data-logout="1" id="m-logout" aria-label="Выйти"></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="head">
+      <div><h1 id="v-title"></h1><p id="v-sub"></p></div>
+      <span class="pill"><i></i><span id="dept-name"></span></span>
+    </div>
+
+    <section class="view" id="v-overview" hidden>
+      <div class="ov-grid">
+        <div class="balance">
+          <span class="coin" role="img" aria-label="Монета Social Coins"></span>
+          <div style="position:relative;z-index:1;min-width:0">
+            <div class="label">Мой баланс</div>
+            <div class="balance-num" id="s-balance"></div>
+            <div class="balance-sub" id="s-tenge"></div>
+          </div>
+        </div>
+        <div class="card ring-card">
+          <div class="ring" role="img" id="s-ring-wrap">
+            <svg viewBox="0 0 124 124"><circle class="bg" cx="62" cy="62" r="52"/><circle class="fg" id="s-ring" cx="62" cy="62" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+            <b id="s-pct"></b>
+          </div>
+          <div class="ring-text"><h2>Месяц общежития</h2><p id="s-goal"></p><strong id="s-goal-num"></strong></div>
+        </div>
+      </div>
+      <div class="tiles" id="s-tiles"></div>
+      <div class="card">
+        <div class="card-head"><h2>Последние начисления</h2><button class="link" type="button" data-view="history">Вся история</button></div>
+        <div class="rows" id="s-recent"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-students" hidden>
+      <div class="tiles" id="t-tiles"></div>
+      <div class="card">
+        <div class="card-head"><h2>Студенты департамента</h2><span class="hint" id="t-count"></span></div>
+        <div class="rows" id="t-students"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-accrue" hidden>
+      <div class="acc-grid">
+        <div class="card">
+          <div class="card-head"><h2>Начислить коины</h2><span class="hint">1 SC = 100 ₸</span></div>
+          <form id="t-form" novalidate>
+            <div class="field"><label for="t-student">Студент</label><select id="t-student"></select></div>
+            <div class="field">
+              <label for="t-title">Мероприятие</label>
+              <input type="text" id="t-title" maxlength="80" placeholder="Например, Erasmus+ Info Day" autocomplete="off">
+              <div class="err" id="t-title-err" hidden></div>
+            </div>
+            <div class="field">
+              <label for="t-reason">За что начисляем</label>
+              <input type="text" id="t-reason" maxlength="120" placeholder="Например, волонтёр на регистрации, 4 часа" autocomplete="off">
+              <div class="err" id="t-reason-err" hidden></div>
+            </div>
+            <div class="field">
+              <label for="t-coins">Количество коинов</label>
+              <div class="coins-row">
+                <input type="number" id="t-coins" min="1" max="450" step="1" inputmode="numeric" placeholder="100">
+                <span class="equiv" id="t-equiv">Ставка — 25 SC за час</span>
+              </div>
+              <div class="chips" aria-label="Быстрый выбор">
+                <button type="button" class="chip" data-coins="50">50 · 2 ч</button>
+                <button type="button" class="chip" data-coins="100">100 · 4 ч</button>
+                <button type="button" class="chip" data-coins="150">150 · 6 ч</button>
+              </div>
+              <div class="err" id="t-coins-err" hidden></div>
+            </div>
+            <button class="btn" type="submit" id="t-submit">Начислить</button>
+          </form>
+        </div>
+        <div class="card picked" id="t-picked"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-history" hidden>
+      <div class="card">
+        <div class="card-head"><h2 id="h-title"></h2><span class="hint" id="h-hint"></span></div>
+        <div class="rows" id="h-rows"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Разделы"></nav>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbwGLpK8ghqQERsXuOYpswcO-wjuGklqEjtEJY9fA0vfGB0SorT8VVIPYRJt3BM6QhR1JA/exec';
+  var FN = { apiLogin: 'login', apiState: 'state', apiAccrue: 'accrue', apiVoid: 'void' };
+  var MONTH = 450, RATE = 100, KEY = 'sc-token-v1', TKEY = 'sc-theme', POLL = 7000, RING = 326.73;
+  var DEMO = {
+    student: { who: 'Omid Karimi · студент', email: 'omid.karimi@student.aitu.demo', pass: 'student2026' },
+    staff: { who: 'Сотрудник ДМС', email: 'dms@staff.aitu.demo', pass: 'dms2026' }
+  };
+  function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var I = {
+    grid: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
+    list: svg('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'),
+    users: svg('<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.200 3-5 6-5s5.400 1.800 6 5"/><path d="M16 5.200a3.200 3.200 0 0 1 0 5.600M18 14.300c1.600.8 2.700 2.400 3 4.700"/>'),
+    plus: svg('<path d="M12 5v14M5 12h14"/>'),
+    logout: svg('<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/>'),
+    sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'),
+    moon: svg('<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'),
+    up: svg('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+    coin: svg('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v9M9.500 10h3.500a1.500 1.500 0 0 1 0 3H10"/>'),
+    home: svg('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'),
+    check: svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>')
+  };
+  var VIEWS = {
+    student: [['overview', 'Обзор', I.grid], ['history', 'История', I.list]],
+    staff: [['students', 'Студенты', I.users], ['accrue', 'Начислить', I.plus], ['history', 'История', I.list]]
+  };
+  var TITLES = { overview: 'Мои коины', history: 'История начислений', students: 'Студенты', accrue: 'Начисление коинов' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var token = null, state = null, loginRole = 'student', busy = false, saving = false, confirmId = null, toastTimer = null;
+  var pick = null, mode = 'init', pollTimer = null, polling = false, view = null;
+  try { token = localStorage.getItem(KEY); } catch (e) {}
+
+  function keep(t) { token = t; try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) {} }
+  function call(name, args) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: FN[name], args: args }), credentials: 'omit', redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(n) { return Number(n).toLocaleString('ru-RU'); }
+  function initials(name) { return String(name).split(/\s+/).slice(0, 2).map(function (p) { return p.charAt(0); }).join('').toUpperCase(); }
+  function day(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); }
+  function subline(s) { return [s.kind, s.country, s.program].filter(Boolean).join(' · '); }
+  function hue(str) { var h = 0; str = String(str); for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 997; return 'c' + (h % 4); }
+  function toast(msg, bad) {
+    var el = $('toast'); el.textContent = msg; el.className = 'toast' + (bad ? ' bad' : ''); el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 4200);
+  }
+
+  /* ---------- theme ---------- */
+  function theme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function renderTheme() {
+    var t = theme();
+    var html = '<div class="theme" role="group" aria-label="Тема оформления">' +
+      '<button type="button" data-theme-set="light" aria-pressed="' + (t === 'light') + '" aria-label="Светлая тема">' + I.sun + '</button>' +
+      '<button type="button" data-theme-set="dark" aria-pressed="' + (t === 'dark') + '" aria-label="Тёмная тема">' + I.moon + '</button></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('.theme-slot'), function (el) { el.innerHTML = html; });
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === 'dark' ? '#0B0C18' : '#EEF2F7';
+  }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(TKEY, t); } catch (e) {}
+    renderTheme();
+  }
+
+  /* ---------- pieces ---------- */
+  function rowHtml(t, staff, n) {
+    var sub = staff ? esc(t.studentName) + ' · ' + esc(t.reason) : esc(t.reason);
+    var meta = day(t.at) + ' · ' + esc(t.by), undo = '';
+    if (staff) {
+      undo = confirmId === t.id
+        ? ' · <button class="link danger" type="button" data-remove="' + esc(t.id) + '">Точно отменить</button> · <button class="link quiet" type="button" data-keep="1">Оставить</button>'
+        : ' · <button class="link quiet" type="button" data-ask="' + esc(t.id) + '">Отменить</button>';
+    }
+    return '<div class="row"><span class="tile c' + (n % 4) + '">' + I.up + '</span><div class="row-main"><div class="row-title">' + esc(t.title) +
+      '</div><div class="row-sub">' + sub + '</div><div class="row-meta">' + meta + undo + '</div></div><span class="plus">+' + fmt(t.coins) + '</span></div>';
+  }
+  function statHtml(cls, icon, value, label) {
+    return '<div class="card stat"><span class="tile ' + cls + '">' + icon + '</span><div><b>' + value + '</b><span>' + label + '</span></div></div>';
+  }
+  function rowsHtml(list, staff, emptyText) {
+    return list.length ? list.map(function (t, i) { return rowHtml(t, staff, i); }).join('') : '<div class="empty">' + emptyText + '</div>';
+  }
+
+  /* ---------- views ---------- */
+  function renderOverview() {
+    var mine = state.txns, bal = mine.reduce(function (sum, t) { return sum + t.coins; }, 0);
+    $('s-balance').innerHTML = fmt(bal) + '<small>SC</small>';
+    $('s-tenge').textContent = '≈ ' + fmt(bal * RATE) + ' ₸ в счёт общежития';
+    var inMonth = bal % MONTH, full = Math.floor(bal / MONTH), closed = bal >= MONTH && inMonth === 0, pct = closed ? 100 : Math.round(inMonth / MONTH * 100);
+    $('s-ring').setAttribute('stroke-dashoffset', String(RING * (1 - pct / 100)));
+    $('s-ring').setAttribute('class', 'fg' + (pct === 100 ? ' done' : ''));
+    $('s-pct').textContent = pct + '%';
+    $('s-ring-wrap').setAttribute('aria-label', 'Прогресс к месяцу общежития: ' + pct + '%');
+    $('s-goal').textContent = closed ? 'Месяц закрыт коинами' : (full ? 'До следующего месяца осталось' : 'До оплаты месяца осталось');
+    $('s-goal-num').textContent = closed ? fmt(MONTH) + ' / ' + MONTH + ' SC' : fmt(MONTH - inMonth) + ' SC';
+    $('s-tiles').innerHTML =
+      statHtml('c3', I.up, fmt(bal), 'начислено всего') +
+      statHtml('c1', I.list, String(mine.length), 'начислений') +
+      statHtml('c2', I.home, (bal / MONTH).toLocaleString('ru-RU', { maximumFractionDigits: 1 }), 'месяцев общежития');
+    $('s-recent').innerHTML = rowsHtml(mine.slice(0, 3), false, 'Начислений пока нет. Они появятся здесь, когда сотрудник департамента отметит участие в мероприятии.');
+  }
+  function renderStudents() {
+    var list = state.students, total = list.reduce(function (s, x) { return s + x.balance; }, 0);
+    var closed = list.filter(function (s) { return s.balance >= MONTH; }).length;
+    $('t-tiles').innerHTML =
+      statHtml('c0', I.users, String(list.length), 'студентов') +
+      statHtml('c3', I.coin, fmt(total), 'SC на балансах') +
+      statHtml('c2', I.check, String(closed), 'закрыли месяц');
+    $('t-count').textContent = list.length + ' чел.';
+    $('t-students').innerHTML = list.length ? list.map(function (s) {
+      var pct = Math.min(100, Math.round(s.balance / MONTH * 100));
+      return '<div class="stu"><span class="avatar ' + hue(s.id) + '">' + esc(initials(s.name)) + '</span>' +
+        '<span class="stu-main"><span class="stu-name">' + esc(s.name) + '</span><span class="stu-sub">' + esc(subline(s)) + '</span>' +
+        '<span class="track"><span class="fill' + (pct === 100 ? ' done' : '') + '" style="width:' + pct + '%"></span></span></span>' +
+        '<span class="stu-bal">' + fmt(s.balance) + '<small>SC</small></span>' +
+        '<button type="button" class="btn-soft" data-accrue="' + esc(s.id) + '" aria-label="Начислить: ' + esc(s.name) + '">Начислить</button></div>';
+    }).join('') : '<div class="empty">За департаментом пока не закреплён ни один студент.</div>';
+  }
+  function renderAccrue() {
+    var list = state.students;
+    if (!list.some(function (s) { return s.id === pick; })) pick = list.length ? list[0].id : null;
+    var sel = $('t-student'), sig = list.map(function (s) { return s.id + ':' + s.name; }).join('|');
+    if (sel.dataset.sig !== sig) {
+      sel.innerHTML = list.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('');
+      sel.dataset.sig = sig;
+    }
+    if (pick && sel.value !== pick) sel.value = pick;
+    $('t-submit').disabled = saving || !list.length;
+    $('t-submit').innerHTML = saving ? 'Сохраняю…' : I.plus + 'Начислить';
+    var s = list.filter(function (x) { return x.id === pick; })[0];
+    if (!s) { $('t-picked').innerHTML = '<div class="empty">Выберите студента.</div>'; return; }
+    var pct = Math.min(100, Math.round(s.balance / MONTH * 100));
+    var last = state.txns.filter(function (t) { return t.studentId === s.id; }).slice(0, 3);
+    $('t-picked').innerHTML = '<div class="picked-top"><span class="avatar ' + hue(s.id) + '">' + esc(initials(s.name)) + '</span><div style="min-width:0"><div class="stu-name">' + esc(s.name) +
+      '</div><div class="stu-sub">' + esc(subline(s)) + '</div></div></div>' +
+      '<div><div class="label">Баланс</div><div class="picked-num">' + fmt(s.balance) + '<small>SC</small></div></div>' +
+      '<div><span class="track"><span class="fill' + (pct === 100 ? ' done' : '') + '" style="width:' + pct + '%"></span></span><div class="hint" style="margin-top:8px">' + pct + '% месяца общежития</div></div>' +
+      '<div class="rows">' + rowsHtml(last, false, 'У студента пока нет начислений.') + '</div>';
+  }
+  function renderHistory() {
+    var staff = state.me.role === 'staff', list = state.txns;
+    $('h-title').textContent = staff ? 'Последние начисления' : 'За что начислили';
+    $('h-hint').textContent = staff && state.txnTotal > list.length ? 'последние ' + list.length + ' из ' + state.txnTotal : (list.length ? 'новые сверху' : '');
+    $('h-rows').innerHTML = rowsHtml(list, staff, staff ? 'Начислений пока нет. Откройте «Начислить», чтобы выдать первые коины.' : 'Начислений пока нет.');
+  }
+  function renderNav() {
+    var items = VIEWS[state.me.role];
+    $('nav').innerHTML = '<div class="label">Меню</div>' + items.map(function (v) {
+      var count = v[0] === 'history' ? '<span class="count">' + state.txnTotal + '</span>' : v[0] === 'students' ? '<span class="count">' + state.students.length + '</span>' : '';
+      return '<button type="button" class="nav-item" data-view="' + v[0] + '"' + (v[0] === view ? ' aria-current="page"' : '') + '>' + v[2] + '<span>' + v[1] + '</span>' + count + '</button>';
+    }).join('');
+    $('tabbar').innerHTML = items.map(function (v) {
+      return '<button type="button" class="tab' + (v[0] === 'accrue' ? ' accent' : '') + '" data-view="' + v[0] + '"' + (v[0] === view ? ' aria-current="page"' : '') + '>' + v[2] + '<span>' + v[1] + '</span></button>';
+    }).join('');
+  }
+  function renderLogin() {
+    ['student', 'staff'].forEach(function (r) { $('role-' + r).setAttribute('aria-selected', String(r === loginRole)); });
+    $('l-submit').disabled = busy;
+    $('l-submit').textContent = busy ? 'Проверяю…' : loginRole === 'staff' ? 'Войти как сотрудник' : 'Войти как студент';
+    $('l-email').placeholder = loginRole === 'staff' ? 'name@staff.aitu.demo' : 'name@student.aitu.demo';
+    $('l-demo').innerHTML = ['student', 'staff'].map(function (r) {
+      var d = DEMO[r];
+      return '<div class="demo-row"><div><span>' + esc(d.who) + '</span><code>' + esc(d.email) + '</code><code>пароль: ' + esc(d.pass) + '</code></div>' +
+        '<button type="button" class="btn-soft" data-fill="' + r + '">Подставить</button></div>';
+    }).join('');
+  }
+  function renderStatus() {
+    $('status').dataset.mode = mode;
+    $('status-text').textContent = { init: 'Подключение…', ok: 'Общая база подключена', saving: 'Сохраняю…', off: 'Нет связи с базой' }[mode];
+  }
+  function render() {
+    var loading = !state && !!token;
+    $('pane-login').hidden = !!state || loading;
+    $('shell').hidden = !state;
+    if (!state) { if (!loading) renderLogin(); return; }
+    var role = state.me.role, items = VIEWS[role];
+    if (!items.some(function (v) { return v[0] === view; })) view = items[0][0];
+    $('me-avatar').textContent = initials(state.me.name);
+    $('me-name').textContent = state.me.name;
+    $('dept-name').textContent = state.me.dept + ' · ' + (role === 'staff' ? 'сотрудник' : 'студент');
+    $('v-title').textContent = TITLES[view];
+    $('v-sub').textContent = view === 'overview' ? '450 SC — это один месяц общежития'
+      : view === 'students' ? state.me.deptName
+      : view === 'accrue' ? 'Мероприятие, причина и количество коинов'
+      : 'Сегодня ' + new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+    ['overview', 'students', 'accrue', 'history'].forEach(function (v) { $('v-' + v).hidden = v !== view; });
+    renderNav();
+    if (view === 'overview') renderOverview();
+    if (view === 'students') renderStudents();
+    if (view === 'accrue') renderAccrue();
+    if (view === 'history') renderHistory();
+    renderStatus();
+  }
+  function go(v) { view = v; confirmId = null; render(); window.scrollTo(0, 0); }
+
+  /* ---------- data ---------- */
+  function signOut(msg) {
+    keep(null); state = null; view = null; confirmId = null; saving = false; $('l-pass').value = '';
+    render(); if (msg) toast(msg, true);
+  }
+  function apply(res) {
+    if (res && res.ok) { state = res.state; mode = 'ok'; return true; }
+    if (res && res.code === 'auth') { signOut('Сессия закончилась. Войдите снова.'); return false; }
+    return false;
+  }
+  function refresh() {
+    if (!token || polling || saving || document.hidden) return;
+    polling = true;
+    call('apiState', [token]).then(function (res) { polling = false; if (!saving && apply(res)) render(); },
+      function () { polling = false; mode = 'off'; if (state) renderStatus(); });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+
+  /* ---------- events ---------- */
+  function fieldError(id, msg) { var el = $(id + '-err'); el.textContent = msg || ''; el.hidden = !msg; return !msg; }
+  function loginError(msg) { $('l-err').textContent = msg; $('l-err').hidden = !msg; }
+  $('l-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var email = $('l-email').value.trim(), pass = $('l-pass').value, staff = loginRole === 'staff';
+    if (!email) return loginError('Введите почту.');
+    if (!pass) return loginError('Введите пароль.');
+    loginError(''); busy = true; renderLogin();
+    call('apiLogin', [loginRole, email, pass]).then(function (res) {
+      busy = false;
+      if (res && res.ok) { keep(res.token); state = res.state; mode = 'ok'; $('l-pass').value = ''; render(); window.scrollTo(0, 0); return; }
+      var code = res && res.code;
+      loginError(code === 'other_role' ? (staff ? 'Такой почты нет среди сотрудников. Это почта студента — выберите вход «Студент».'
+          : 'Такой почты нет среди студентов. Это почта сотрудника — выберите вход «Сотрудник».')
+        : code === 'no_email' ? (staff ? 'Такой почты нет среди сотрудников.' : 'Такой почты нет среди студентов.')
+        : code === 'bad_pass' ? 'Неверный пароль.' : 'Не получилось войти. Попробуйте ещё раз.');
+      renderLogin();
+    }, function () { busy = false; loginError('Нет связи с базой. Попробуйте ещё раз через минуту.'); renderLogin(); });
+  });
+  $('t-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (saving || !state) return;
+    var title = $('t-title').value.trim(), reason = $('t-reason').value.trim(), coins = Number($('t-coins').value), sid = $('t-student').value;
+    var ok = fieldError('t-title', title ? '' : 'Укажите мероприятие, например «Erasmus+ Info Day».');
+    ok = fieldError('t-reason', reason ? '' : 'Напишите, за что начисляются коины.') && ok;
+    ok = fieldError('t-coins', Number.isInteger(coins) && coins >= 1 && coins <= MONTH ? '' : 'Введите целое число от 1 до ' + MONTH + ' SC.') && ok;
+    if (!ok) return;
+    var s = state.students.filter(function (x) { return x.id === sid; })[0];
+    pick = sid; saving = true; mode = 'saving'; render();
+    call('apiAccrue', [token, sid, title, reason, coins]).then(function (res) {
+      saving = false;
+      if (apply(res)) {
+        $('t-title').value = ''; $('t-reason').value = ''; $('t-coins').value = ''; updateEquiv();
+        render(); toast('Начислено ' + fmt(coins) + ' SC — ' + (s ? s.name : '') + '. Студент уже видит это у себя.');
+      } else if (state) { mode = 'ok'; render(); toast('Не получилось начислить. Проверьте поля и попробуйте ещё раз.', true); }
+    }, function () { saving = false; mode = 'off'; render(); toast('Нет связи с базой — начисление не сохранено. Повторите.', true); });
+  });
+  function updateEquiv() {
+    var n = Number($('t-coins').value);
+    $('t-equiv').textContent = n > 0 ? '≈ ' + fmt(n * RATE) + ' ₸ · ' + (n / 25).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' ч по ставке' : 'Ставка — 25 SC за час';
+  }
+  $('t-coins').addEventListener('input', updateEquiv);
+  $('t-student').addEventListener('change', function () { pick = this.value; renderAccrue(); });
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('button'); if (!el) return;
+    var d = el.dataset;
+    if (d.themeSet) { setTheme(d.themeSet); }
+    else if (d.role) { loginRole = d.role; loginError(''); renderLogin(); }
+    else if (d.fill) {
+      loginRole = d.fill; $('l-email').value = DEMO[loginRole].email; $('l-pass').value = DEMO[loginRole].pass;
+      loginError(''); renderLogin(); $('l-submit').focus();
+    }
+    else if (d.logout) { signOut(''); }
+    else if (d.view && state) { go(d.view); }
+    else if (d.accrue && state) { pick = d.accrue; go('accrue'); $('t-title').focus(); }
+    else if (d.coins) { $('t-coins').value = d.coins; updateEquiv(); fieldError('t-coins', ''); }
+    else if (d.ask) { confirmId = d.ask; renderHistory(); }
+    else if (d.keep) { confirmId = null; renderHistory(); }
+    else if (d.remove) {
+      var id = d.remove, t = state.txns.filter(function (x) { return x.id === id; })[0]; confirmId = null;
+      if (!t || saving) { renderHistory(); return; }
+      saving = true; mode = 'saving'; render();
+      call('apiVoid', [token, id]).then(function (res) {
+        saving = false;
+        if (apply(res)) { render(); toast('Начисление отменено: −' + fmt(t.coins) + ' SC.'); }
+        else if (state) { mode = 'ok'; render(); toast('Не получилось отменить. Попробуйте ещё раз.', true); }
+      }, function () { saving = false; mode = 'off'; render(); toast('Нет связи с базой — отмена не сохранена.', true); });
+    }
+  });
+
+  /* ---------- boot ---------- */
+  $('logout').innerHTML = I.logout + '<span>Выйти</span>';
+  $('m-logout').innerHTML = I.logout;
+  renderTheme();
+  render();
+  pollTimer = setInterval(refresh, POLL);
+  if (token) {
+    call('apiState', [token]).then(function (res) { if (apply(res)) render(); else if (token) signOut(''); },
+      function () { token = null; render(); toast('Нет связи с базой. Попробуйте войти ещё раз.', true); });
+  }
+})();
+</script>
+</body>
+</html>
