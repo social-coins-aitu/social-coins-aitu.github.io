@@ -406,10 +406,13 @@ input:focus, select:focus { outline: none; border-color: var(--primary); box-sha
   var API = 'https://script.google.com/macros/s/AKfycbwGLpK8ghqQERsXuOYpswcO-wjuGklqEjtEJY9fA0vfGB0SorT8VVIPYRJt3BM6QhR1JA/exec';
   var FN = { apiLogin: 'login', apiState: 'state', apiAccrue: 'accrue', apiVoid: 'void' };
   var MONTH = 450, RATE = 100, KEY = 'sc-token-v1', TKEY = 'sc-theme', POLL = 7000, RING = 326.73;
-  var DEMO = {
-    student: { who: 'Omid Karimi · студент', email: 'omid.karimi@student.aitu.demo', pass: 'student2026' },
-    staff: { who: 'Сотрудник ДМС', email: 'dms@staff.aitu.demo', pass: 'dms2026' }
-  };
+  var DEMO = [
+    { role: 'student', who: 'Omid Karimi · студент ДМС', email: 'omid.karimi@student.aitu.demo', pass: 'student2026' },
+    { role: 'student', who: 'Muhammad Muttaka · Школа кибербезопасности', email: 'muhammad.muttaka@student.aitu.demo', pass: 'student2026' },
+    { role: 'student', who: 'Nityam Jain · Школа кибербезопасности', email: 'nityam.jain@student.aitu.demo', pass: 'student2026' },
+    { role: 'staff', who: 'Сотрудник ДМС', email: 'dms@staff.aitu.demo', pass: 'dms2026' },
+    { role: 'staff', who: 'Сотрудник Школы кибербезопасности', email: 'cyber@staff.aitu.demo', pass: 'cyber2026' }
+  ];
   function svg(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
   var I = {
     grid: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
@@ -563,8 +566,8 @@ input:focus, select:focus { outline: none; border-color: var(--primary); box-sha
     $('l-submit').disabled = busy;
     $('l-submit').textContent = busy ? 'Проверяю…' : loginRole === 'staff' ? 'Войти как сотрудник' : 'Войти как студент';
     $('l-email').placeholder = loginRole === 'staff' ? 'name@staff.aitu.demo' : 'name@student.aitu.demo';
-    $('l-demo').innerHTML = ['student', 'staff'].map(function (r) {
-      var d = DEMO[r];
+    $('l-demo').innerHTML = DEMO.map(function (d, r) {
+      if (d.role !== loginRole) return '';
       return '<div class="demo-row"><div><span>' + esc(d.who) + '</span><code>' + esc(d.email) + '</code><code>пароль: ' + esc(d.pass) + '</code></div>' +
         '<button type="button" class="btn-soft" data-fill="' + r + '">Подставить</button></div>';
     }).join('');
@@ -667,7 +670,7 @@ input:focus, select:focus { outline: none; border-color: var(--primary); box-sha
     if (d.themeSet) { setTheme(d.themeSet); }
     else if (d.role) { loginRole = d.role; loginError(''); renderLogin(); }
     else if (d.fill) {
-      loginRole = d.fill; $('l-email').value = DEMO[loginRole].email; $('l-pass').value = DEMO[loginRole].pass;
+      var dm = DEMO[Number(d.fill)]; loginRole = dm.role; $('l-email').value = dm.email; $('l-pass').value = dm.pass;
       loginError(''); renderLogin(); $('l-submit').focus();
     }
     else if (d.logout) { signOut(''); }
